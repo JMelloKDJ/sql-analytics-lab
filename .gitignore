@@ -1,0 +1,14 @@
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sql_analytics_lab
+    environment:
+      POSTGRES_USER: jv
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: analytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jv -d analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
